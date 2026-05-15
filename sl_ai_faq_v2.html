@@ -1,0 +1,351 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0f6e56;--teal-lt:#e1f5ee;--teal-mid:#1d9e75;
+  --amber:#9a6500;--amber-lt:#fdf0d8;
+  --navy:#1a3a5c;--navy-lt:#e8f0f9;
+  --coral:#8c3418;--coral-lt:#faeae4;
+  --ink:#0d0d0d;--paper:#f9f7f2;--border:#e0d8cc;
+  --gray:#6b7280;--gray-lt:#f5f4f0;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif
+}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);margin:0;padding:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 0 60px}
+.hero{background:var(--ink);padding:28px 28px 24px;margin-bottom:0}
+.hero-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.hero-sq{width:40px;height:40px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.hero h1{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff;line-height:1.2}
+.hero h1 em{color:var(--teal-mid);font-style:italic}
+.hero p{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6}
+.stats-row{display:flex;gap:20px;margin-top:14px;flex-wrap:wrap}
+.stat-pill{background:rgba(255,255,255,.08);border:0.5px solid rgba(255,255,255,.15);padding:5px 14px;font-size:11px;color:rgba(255,255,255,.7)}
+.stat-pill strong{color:var(--teal-mid)}
+.search-bar{background:#fff;border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:100;display:flex;gap:10px;align-items:center}
+.search-wrap{position:relative;flex:1}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+.search-inp{width:100%;padding:9px 12px 9px 36px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:var(--sans);color:var(--ink);background:var(--gray-lt);outline:none}
+.search-inp:focus{border-color:var(--teal);background:#fff}
+.search-count{font-size:11px;color:var(--gray);white-space:nowrap}
+.cat-filter{padding:12px 20px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);background:#fff}
+.cat-btn{padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:500;cursor:pointer;border:1px solid var(--border);color:var(--gray);background:transparent;font-family:var(--sans);transition:all .15s;white-space:nowrap}
+.cat-btn:hover{border-color:var(--teal);color:var(--teal)}
+.cat-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.faq-list{padding:0 20px}
+.cat-section{margin-top:24px}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.cat-icon{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.cat-head h2{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink)}
+.cat-count{font-size:11px;color:var(--gray);margin-left:auto;background:var(--gray-lt);padding:2px 8px;border-radius:12px}
+.faq-item{border:1px solid var(--border);background:#fff;margin-bottom:6px;overflow:hidden;transition:border-color .15s}
+.faq-item:hover{border-color:#c0b8a8}
+.faq-item.open{border-color:var(--teal)}
+.faq-q{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;cursor:pointer;user-select:none}
+.q-num{font-size:10px;font-weight:700;color:var(--gray);min-width:22px;margin-top:2px;flex-shrink:0}
+.faq-item.open .q-num{color:var(--teal)}
+.q-text{font-size:13px;font-weight:500;color:var(--ink);line-height:1.5;flex:1}
+.faq-item.open .q-text{color:var(--teal)}
+.q-arrow{flex-shrink:0;font-size:12px;color:var(--gray);margin-top:2px;transition:transform .2s}
+.faq-item.open .q-arrow{transform:rotate(180deg);color:var(--teal)}
+.faq-a{display:none;padding:0 16px 14px 50px;border-top:1px solid var(--teal-lt)}
+.faq-item.open .faq-a{display:block}
+.faq-a p{font-size:12.5px;line-height:1.75;color:#333;margin-bottom:8px}
+.faq-a p:last-child{margin-bottom:0}
+.faq-a strong{color:var(--teal);font-weight:600}
+.faq-a em{color:var(--navy);font-style:italic}
+.faq-a .highlight{background:var(--teal-lt);border-left:3px solid var(--teal);padding:10px 13px;margin:10px 0;font-size:12px;line-height:1.7;color:#0a2d22}
+.faq-a .warn{background:var(--amber-lt);border-left:3px solid var(--amber);padding:10px 13px;margin:10px 0;font-size:12px;line-height:1.7;color:#3a2500}
+.faq-a ul{margin:8px 0 8px 16px}
+.faq-a ul li{font-size:12.5px;line-height:1.7;color:#333;margin-bottom:3px}
+.faq-a ul li strong{color:var(--teal)}
+.tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:10px;padding:2px 8px;border-radius:12px;font-weight:500}
+.tag.teal{background:var(--teal-lt);color:var(--teal)}
+.tag.amber{background:var(--amber-lt);color:var(--amber)}
+.tag.navy{background:var(--navy-lt);color:var(--navy)}
+.new-badge{display:inline-block;font-size:9px;font-weight:700;background:#fef9c3;color:#854d0e;border:1px solid #fde047;padding:1px 7px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.no-results{text-align:center;padding:48px 20px;color:var(--gray)}
+.no-results p{font-size:14px}
+.back-top{position:fixed;bottom:20px;right:20px;width:36px;height:36px;background:var(--teal);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:16px;opacity:0;transition:opacity .2s;z-index:200}
+.back-top.visible{opacity:1}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden">SL-AI Learning Partner — Frequently Asked Questions</h2>
+
+<div class="wrap">
+<div class="hero">
+  <div class="hero-top">
+    <div class="hero-sq">SL</div>
+    <div>
+      <h1>SL-AI Learning Partner — <em>FAQ</em></h1>
+      <p>Strategic Lens Framework · 6-Phase Pedagogical AI Chatbot</p>
+    </div>
+  </div>
+  <div class="hero-sub">Everything you need to know — from first-time students to researchers and educators. Click any question to expand the answer.</div>
+  <div class="stats-row">
+    <div class="stat-pill"><strong id="total-count">74</strong> questions</div>
+    <div class="stat-pill"><strong>9</strong> categories</div>
+    <div class="stat-pill"><strong>6</strong> learning phases</div>
+    <div class="stat-pill"><strong>Human-First</strong> principle</div>
+  </div>
+</div>
+
+<div class="search-bar">
+  <div class="search-wrap">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="#666" stroke-width="1.3"/><path d="M10.5 10.5L14 14" stroke="#666" stroke-width="1.3" stroke-linecap="round"/></svg>
+    <input class="search-inp" id="search" placeholder="Search questions…" oninput="filterFAQ()">
+  </div>
+  <div class="search-count" id="search-count"></div>
+</div>
+
+<div class="cat-filter" id="cat-filter"></div>
+<div class="faq-list" id="faq-list"></div>
+<div class="no-results" id="no-results" style="display:none"><p>No questions match your search. Try different keywords.</p></div>
+</div>
+
+<button class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const CATS = [
+  {id:"basics",    label:"Basics & Overview",      icon:"📌"},
+  {id:"phases",    label:"The 6 Phases",            icon:"🔄"},
+  {id:"thinking",  label:"Critical Thinking",       icon:"🧠"},
+  {id:"vs",        label:"vs. Other AI Tools",      icon:"⚖️"},
+  {id:"student",   label:"For Students",            icon:"🎓"},
+  {id:"educator",  label:"For Educators",           icon:"👩‍🏫"},
+  {id:"technical", label:"Technical & Interface",   icon:"💻"},
+  {id:"integrity", label:"Academic Integrity",      icon:"🔒"},
+  {id:"research",  label:"Research & Theory",       icon:"📚"},
+];
+
+const FAQ = [
+
+// ── BASICS & OVERVIEW ──────────────────────────────────────
+{cat:"basics", q:"What is SL-AI Learning Partner?", a:`<p>SL-AI Learning Partner is a pedagogical AI chatbot built on a 6-phase framework called the <strong>Strategic Lens</strong>. It is designed specifically to help undergraduate business students develop the strategic thinking skills needed to build evidence-based, audience-aware presentations — not by producing content for them, but by guiding them through a structured reasoning process using Socratic questioning.</p><p>Unlike general AI tools, SL-AI never writes a slide, outline, or argument for the student. It only asks questions, evaluates responses, and challenges weak reasoning — keeping the cognitive work where it belongs: with the student.</p>`, tags:["teal:Overview","teal:Pedagogical AI"]},
+
+{cat:"basics", q:"Who invented SL-AI?", isNew:true, a:`<p>SL-AI was conceptualised and developed by <strong>H M Atif Wafik</strong>, an academic, educator, and researcher, in collaboration with his chief supervisor <strong>Dr. Namkang Sriwattanarothai</strong> at Mahidol University, Thailand.</p><p>SL-AI is a core part of Atif Wafik's <strong>PhD research journey</strong> at the <em>Institute for Innovative Learning, Mahidol University</em>. The project explores how AI can be purposefully designed to develop — rather than replace — critical and strategic thinking in undergraduate business students.</p><div class="highlight"><strong>H M Atif Wafik</strong> — PhD Student, Institute for Innovative Learning, Mahidol University. Also a faculty member and educator with experience in business education and brand communication.<br><br><strong>Dr. Namkang Sriwattanarothai</strong> — Chief Supervisor, Mahidol University. Specialist in innovative learning and educational technology.</div>`, tags:["teal:About","amber:Creators","navy:Mahidol University"]},
+
+{cat:"basics", q:"Is SL-AI commercially available?", isNew:true, a:`<p><strong>Not yet.</strong> SL-AI is currently in the research and development phase as part of an ongoing PhD study at the Institute for Innovative Learning, Mahidol University. It is being tested and refined within academic and educational contexts before any commercial release is considered.</p><p>If you are an educator, institution, or researcher interested in SL-AI — for piloting, collaboration, or academic partnership — you are welcome to reach out directly to the research team. Future plans may include a structured academic pilot programme before any wider availability.</p>`, tags:["amber:Availability","teal:Status","navy:Research Phase"]},
+
+{cat:"basics", q:"What does 'SL' stand for?", a:`<p><strong>SL</strong> stands for <strong>Strategic Lens</strong> — the framework at the heart of the chatbot. The Strategic Lens is a structured 4-lens model that guides students to think about any business communication challenge through four dimensions: Audience, Purpose, Message, and Evidence. These four lenses are explored across six sequential phases, culminating in a coherence evaluation and formative feedback.</p>`, tags:["teal:Framework","navy:Strategic Lens"]},
+
+{cat:"basics", q:"Who is SL-AI designed for?", a:`<p>SL-AI is designed primarily for <strong>undergraduate business students</strong> who are preparing strategic presentations, case analyses, or policy recommendations. However, it is broadly applicable to:</p><ul><li><strong>Postgraduate students</strong> developing thesis presentations or conference papers</li><li><strong>Business professionals</strong> preparing board-level or executive presentations</li><li><strong>Educators</strong> looking for a structured AI coaching tool to embed in their curriculum</li><li><strong>Anyone</strong> who needs to develop a complex, audience-aware argument from scratch</li></ul>`, tags:["teal:Target Users","amber:Students","teal:Educators"]},
+
+{cat:"basics", q:"What problem does SL-AI solve?", a:`<p>SL-AI solves a specific and widespread problem in business education: <strong>students can summarise information but cannot strategise with it</strong>. They produce presentations that lack a clear decision outcome, ignore their audience's biases, use evidence that doesn't link to their argument, and have no way to check whether their logic holds together.</p><div class="highlight">Traditional instruction cannot provide real-time, personalised coaching at scale. General AI tools like ChatGPT make the problem worse by doing the strategic thinking for the student — leaving the reasoning skill permanently undeveloped.</div><p>SL-AI fills this gap by being the first AI tool designed to <em>develop</em> strategic thinking rather than replace it.</p>`, tags:["teal:Problem","amber:Education Gap"]},
+
+{cat:"basics", q:"What is the Strategic Lens framework?", a:`<p>The Strategic Lens is a structured communication framework built around four interdependent lenses that must be developed in sequence:</p><ul><li><strong>Audience Lens:</strong> Who are they? What do they know? What are their biases and priorities?</li><li><strong>Purpose Lens:</strong> What one explicit decision must this audience make as a result of the presentation?</li><li><strong>Message Lens:</strong> What is the single key message? How does the narrative build toward the decision?</li><li><strong>Evidence Lens:</strong> What data and examples support the message, and how does each link to the purpose?</li></ul><p>In Phase 6, the AI integrates all four lenses into a coherence map — checking whether they are mutually consistent and identifying gaps the student cannot see from inside their own argument.</p>`, tags:["teal:Framework","navy:Four Lenses"]},
+
+{cat:"basics", q:"Is SL-AI a replacement for a lecturer or tutor?", a:`<p>No — and this is deliberate. SL-AI is designed to complement human instruction, not replace it. It handles the real-time, iterative coaching that a single lecturer cannot provide to 30 students simultaneously — the moment-by-moment challenge of "your purpose is still vague, be more specific."</p><p>What SL-AI cannot do is replace the depth of expertise, contextual judgment, and human relationship that a great lecturer or tutor provides. It is best understood as a <strong>thinking scaffold</strong> that prepares students to have richer, more productive conversations with their human educators.</p>`, tags:["teal:Role","amber:Complement"]},
+
+{cat:"basics", q:"What case studies does SL-AI use?", a:`<p>SL-AI can be applied to any business case study. The framework has been demonstrated with two cases so far:</p><ul><li><strong>AI in University Assignments:</strong> Should AI be banned, regulated, or integrated in academic settings?</li><li><strong>AI in Hiring Decisions:</strong> Should a multinational company continue using AI to screen job applicants despite reports of unfair rejections?</li></ul><p>The beauty of the framework is its transferability — it works with any case that involves a strategic recommendation to a specific audience. Marketing cases, supply chain decisions, ethical dilemmas, policy recommendations, and corporate strategy challenges are all compatible.</p>`, tags:["teal:Cases","amber:Flexibility"]},
+
+{cat:"basics", q:"How long does a full SL-AI session take?", a:`<p>A typical full session through all six phases takes approximately <strong>45 to 75 minutes</strong>, depending on how deeply the student engages with each phase and how many rounds of challenge-and-refinement occur.</p><ul><li><strong>Phase 1 (Case Introduction):</strong> 5–10 minutes</li><li><strong>Phases 2–5 (Strategic Lenses):</strong> 8–15 minutes each</li><li><strong>Phase 6 (Coherence & Evaluation):</strong> 10–15 minutes</li></ul><p>Students who engage superficially will move faster but gain less. Students who genuinely wrestle with each challenge will take longer — and develop significantly stronger arguments as a result.</p>`, tags:["amber:Time","teal:Session"]},
+
+// ── THE 6 PHASES ───────────────────────────────────────────
+{cat:"phases", q:"What are the 6 phases of SL-AI?", a:`<p>The six phases are structured in a deliberate sequence that cannot be skipped or reordered:</p><ul><li><strong>Phase 1 — Case Introduction:</strong> AI delivers the business case passively. Student reads and independently identifies the core tension. No AI analysis or suggestions at this stage.</li><li><strong>Phase 2 — Audience Lens:</strong> Student profiles the primary and secondary audiences — their knowledge, concerns, biases, and competing priorities.</li><li><strong>Phase 3 — Purpose Lens:</strong> Student states one explicit decision outcome. AI challenges vague or split purposes until a precise intent is established.</li><li><strong>Phase 4 — Message Lens:</strong> Student crafts the single key message and narrative arc. AI checks alignment with Audience and Purpose.</li><li><strong>Phase 5 — Evidence Lens:</strong> Student provides supporting data with explicit links to purpose. AI flags vague or unsupported claims.</li><li><strong>Phase 6 — Coherence & Evaluation:</strong> AI integrates all four lenses into a coherence map, identifies misalignments, and delivers a rubric-based evaluation with reflective prompts.</li></ul>`, tags:["teal:Phases","navy:Framework"]},
+
+{cat:"phases", q:"Why is Audience before Purpose? Most frameworks put Purpose first.", a:`<p>This is an intentional and pedagogically important design decision. Most communication frameworks put Purpose first — but this sequence often leads students to define purpose in a vacuum, without knowing who they are trying to persuade.</p><div class="highlight">When you define your audience first, your purpose becomes sharper and more specific. You cannot say "I want to drive a board decision" meaningfully until you understand that this particular board prioritises cost-risk trade-offs, has limited operational knowledge, and includes members with a bias toward cutting headcount. The audience shapes what a realistic purpose actually is.</div><p>Reversing the traditional sequence forces students to think <em>from the outside in</em> — starting with the people they need to persuade, not with what they already want to say. This is closer to how experienced strategic communicators actually think.</p>`, tags:["teal:Design","navy:Pedagogy"]},
+
+{cat:"phases", q:"What happens if a student gives a weak or vague answer in a phase?", a:`<p>SL-AI is designed to recognise and challenge insufficient responses — it does not accept them and move on. If a student gives a vague purpose like "to inform the CEO about AI," SL-AI will respond with something like:</p><div class="highlight">"Good direction — but 'inform the CEO' doesn't tell me what decision they need to make. Will the CEO be asked to approve continuing the AI system, reform it with new safeguards, or discontinue it entirely? Make the expected decision explicit."</div><p>The student must refine their answer before the conversation can progress meaningfully. This iterative challenge-and-refinement loop is the core of the Socratic method and is what makes SL-AI different from a tool that simply accepts whatever input it receives.</p>`, tags:["teal:Challenge","amber:Socratic"]},
+
+{cat:"phases", q:"Can students skip phases or go back to a previous phase?", a:`<p>In the current design, phases must be completed in sequence — a student cannot jump from Phase 2 directly to Phase 5 without working through Purpose and Message. This sequencing is intentional: each phase builds on the outputs of the previous one.</p><p>However, students <em>can</em> revisit and refine earlier phases once they have completed later ones. In fact, this is encouraged — completing the Evidence Lens sometimes reveals that the Purpose Lens needs tightening, or that the Audience Lens missed a secondary stakeholder. The phases are sequential in their first pass but iterative in their refinement.</p>`, tags:["navy:Sequencing","amber:Iteration"]},
+
+{cat:"phases", q:"What is the coherence map in Phase 6?", a:`<p>The coherence map is the central output of Phase 6. It is a structured integration of all four lens outputs, displayed side by side so the student can see how they relate to each other. It looks something like this:</p><ul><li><strong>Audience:</strong> Mixed committee — academics, HR administrators, student representatives</li><li><strong>Purpose:</strong> CEO approves a reformed AI hiring model with human oversight</li><li><strong>Message:</strong> Reform not remove — regulation balances integrity and innovation</li><li><strong>Evidence:</strong> 70% efficiency stat, Unilever reform model, bias rejection reports</li></ul><p>After presenting the map, SL-AI performs a <strong>coherence check</strong> — evaluating whether all four lenses are internally consistent. A common finding: the evidence strongly supports the message but does not address the audience's primary concern (e.g., legal risk for the CEO). This gap is something the student could not see while building each lens separately.</p>`, tags:["teal:Phase 6","navy:Coherence"]},
+
+{cat:"phases", q:"What is in the Phase 6 rubric evaluation?", a:`<p>The Phase 6 rubric evaluates each of the four strategic lenses on a three-level scale:</p><ul><li><strong>Strong (3):</strong> The lens is fully developed, specific, and aligned with the others</li><li><strong>Developing (2):</strong> The lens is present but has gaps or lacks specificity</li><li><strong>Needs Work (1):</strong> The lens is vague, absent, or misaligned</li></ul><p>For each lens, the rubric shows: the criterion, the student's actual response, and the AI's specific feedback. After the rubric, SL-AI generates <strong>two personalised reflective prompts</strong> — targeted challenges based on the specific gaps found in that student's argument, not generic reflection questions.</p>`, tags:["teal:Rubric","amber:Evaluation"]},
+
+{cat:"phases", q:"What are reflective prompts and why are they important?", a:`<p>Reflective prompts are the two questions SL-AI generates at the end of Phase 6, personalised to the specific weaknesses in each student's argument. Examples:</p><div class="highlight">"If the CEO asks what happens if the bias audits reveal problems after six months — how will your reform model respond?"<br><br>"How would you respond to an employee representative who argues that any AI in hiring is inherently unfair, regardless of oversight mechanisms?"</div><p>These prompts are important because they move students beyond the current argument into <strong>anticipatory reasoning</strong> — the ability to stress-test a recommendation before it is presented to a real audience. This is one of the highest-order critical thinking skills and is entirely absent from general chatbot interactions.</p>`, tags:["teal:Reflection","navy:Higher-Order Thinking"]},
+
+{cat:"phases", q:"What does Phase 1 actually look like in practice?", a:`<p>In Phase 1, SL-AI presents the full business case text and asks the student to read it carefully and share their initial reading of the core problem or tension. The AI provides no analysis, no hints, and no evaluation at this stage.</p><p>When the student responds, SL-AI affirms what the student has correctly identified and notes anything important they may have missed — then transitions smoothly to Phase 2. The key constraint is that SL-AI does not tell the student what the problem is before they have had a chance to identify it themselves. This first independent identification is a form of analytical reading that many students have never been required to do.</p>`, tags:["teal:Phase 1","amber:Practice"]},
+
+// ── CRITICAL THINKING ──────────────────────────────────────
+{cat:"thinking", q:"What critical thinking skills does SL-AI develop?", a:`<p>SL-AI is designed to develop six specific higher-order thinking skills, each mapped to one or more phases:</p><ul><li><strong>Analytical reading (Phase 1):</strong> Identifying root tensions rather than summarising surface events</li><li><strong>Perspective-taking (Phase 2):</strong> Mapping stakeholder biases, competing priorities, and secondary audiences</li><li><strong>Strategic purposing (Phase 3):</strong> Committing to one precise, actionable decision outcome</li><li><strong>Rhetorical awareness (Phase 4):</strong> Anticipating how a narrative will land before it is delivered</li><li><strong>Evidence reasoning (Phase 5):</strong> Linking every claim explicitly to a specific purpose</li><li><strong>Metacognition (Phase 6):</strong> Evaluating the internal coherence of your own argument as a system</li></ul>`, tags:["navy:Critical Thinking","teal:Skills"]},
+
+{cat:"thinking", q:"How is SL-AI's approach to thinking different from traditional teaching?", a:`<p>Traditional teaching typically delivers knowledge and then tests whether students can recall or apply it. SL-AI operates differently — it creates <strong>productive struggle</strong>. Rather than explaining what good strategic thinking looks like, it creates the conditions where students must generate it themselves, under challenge.</p><p>This approach is grounded in <strong>constructivist learning theory</strong> — the idea that deep understanding is built through active construction of knowledge, not passive reception. When a student must wrestle with "who exactly is my audience and what do they already know?" rather than having a tutor tell them, the resulting insight is more durable and more genuinely theirs.</p>`, tags:["navy:Pedagogy","amber:Theory"]},
+
+{cat:"thinking", q:"What is metacognition and why does SL-AI focus on it?", a:`<p><strong>Metacognition</strong> is the ability to think about your own thinking — to evaluate the quality, consistency, and completeness of your own reasoning from the outside. It is widely regarded as one of the highest-order cognitive skills and is strongly correlated with academic and professional success.</p><p>SL-AI focuses on it because it is also the skill that is most difficult to develop in a traditional classroom. The coherence map in Phase 6 creates a metacognitive moment: when students see all four of their lenses displayed together and notice that their evidence does not address their audience's primary concern, they are experiencing their own argument from a distance for the first time.</p>`, tags:["navy:Metacognition","teal:Higher-Order"]},
+
+{cat:"thinking", q:"Does SL-AI teach students to think in a formulaic way?", a:`<p>This is an important concern — and the answer is: no, by design. The 6-phase structure is a <strong>scaffold</strong>, not a formula. A scaffold is temporary support that helps a learner build something they could not build alone — and which can be removed once the skill is internalised.</p><p>The goal of SL-AI is that after using it several times, students begin to ask "who is my audience and what do they already care about?" automatically — not because a tool told them to, but because the habit of thought has become their own. The framework eventually disappears into their natural thinking process.</p>`, tags:["navy:Scaffold","amber:Habit"]},
+
+{cat:"thinking", q:"Can SL-AI help students who are already strong strategic thinkers?", a:`<p>Yes — and often more than it helps weaker students. Strong thinkers benefit from SL-AI in three specific ways:</p><ul><li><strong>Blind spot exposure:</strong> Even experienced thinkers have gaps in their arguments that they cannot see from inside. The coherence map reveals these objectively.</li><li><strong>Speed and rigour:</strong> SL-AI forces strong thinkers to articulate their reasoning explicitly, not just intuitively. Articulation is a skill beyond thinking — it is the skill of making your thinking visible to others.</li><li><strong>Anticipatory preparation:</strong> The reflective prompts challenge strong thinkers with the most likely objections to their argument.</li></ul>`, tags:["teal:Advanced","navy:Strong Students"]},
+
+// ── VS. OTHER AI TOOLS ─────────────────────────────────────
+{cat:"vs", q:"How is SL-AI different from ChatGPT?", a:`<p>The fundamental difference is <strong>pedagogical intent</strong>. ChatGPT is designed to complete tasks for the user efficiently. SL-AI is designed to develop the user's own capacity to complete tasks independently.</p><ul><li><strong>ChatGPT</strong> produces the outline, argument, or presentation when asked. <strong>SL-AI</strong> never does — it only asks questions.</li><li><strong>ChatGPT</strong> accepts any input and elaborates on it. <strong>SL-AI</strong> challenges weak input and requires refinement.</li><li><strong>ChatGPT</strong> has no structure — conversations go wherever the user directs. <strong>SL-AI</strong> has a mandatory 6-phase sequence that cannot be bypassed.</li><li><strong>ChatGPT</strong> creates content dependency. <strong>SL-AI</strong> creates thinking independence.</li></ul>`, tags:["navy:Comparison","teal:Difference"]},
+
+{cat:"vs", q:"Can't students just prompt ChatGPT to act like SL-AI?", a:`<p>Students can try — but they cannot replicate what SL-AI does for three structural reasons:</p><ul><li><strong>Prompt fragility:</strong> Instructing ChatGPT "don't give me answers, just ask questions" works for a few turns, then ChatGPT drifts back to producing content. SL-AI's refusal is hard-coded, not conversational.</li><li><strong>No phase enforcement:</strong> A student using ChatGPT can skip audience analysis entirely. SL-AI's phase structure cannot be bypassed.</li><li><strong>No coherence evaluation:</strong> ChatGPT cannot produce a rubric-based evaluation of whether the student's four lenses are internally consistent.</li></ul>`, tags:["navy:ChatGPT","amber:Structural"]},
+
+{cat:"vs", q:"How does SL-AI compare to other AI tutoring tools like Khan Academy's Khanmigo?", a:`<p>Khanmigo and similar AI tutoring tools are excellent for <strong>knowledge-domain tutoring</strong> — explaining mathematical concepts, answering factual questions, providing step-by-step guidance through curriculum content.</p><p>SL-AI operates in a different space: <strong>strategic communication and business reasoning</strong> — a domain that is not about right answers but about the quality, coherence, and persuasiveness of an argument. Where Khanmigo helps a student understand calculus, SL-AI helps a student understand why their presentation will fail to persuade a cost-focused board if they open with a problem statement rather than a competitive opportunity.</p>`, tags:["navy:Comparison","teal:Domain"]},
+
+{cat:"vs", q:"Is SL-AI better than a human tutor?", a:`<p>Not better — <strong>differently capable</strong>. A human tutor brings expertise, contextual judgment, professional experience, and genuine relationship. SL-AI cannot replicate any of these.</p><p>What SL-AI offers that a human tutor typically cannot:</p><ul><li><strong>Availability:</strong> 24/7, at the moment the student is working</li><li><strong>Patience:</strong> Infinitely willing to run through the same phase multiple times without frustration</li><li><strong>Consistency:</strong> Applies the same rigorous framework to every student</li><li><strong>Scalability:</strong> Can coach 300 students simultaneously at no additional cost</li></ul><p>The ideal is SL-AI preparing students to have richer, more productive conversations with their human tutors — not replacing those conversations.</p>`, tags:["teal:Human Tutor","amber:Comparison"]},
+
+{cat:"vs", q:"What makes SL-AI different from a checklist or rubric students fill in themselves?", a:`<p>A checklist is passive — it tells you what to include but does not evaluate whether what you've included is any good. SL-AI is active — it reads your actual response and challenges its quality.</p><div class="highlight">If a student writes "my audience is the board of directors" and submits that to a checklist, they check the box and move on. If they submit that to SL-AI, it responds: "Solid start — but a board typically includes members with very different priorities. Have you considered that some may have a bias toward cost-cutting while others focus on legal risk?"</div><p>The difference is between compliance and genuine engagement. A checklist produces the appearance of strategic thinking. SL-AI produces the substance of it.</p>`, tags:["navy:Comparison","teal:Active Learning"]},
+
+// ── FOR STUDENTS ───────────────────────────────────────────
+{cat:"student", q:"How do I start a session with SL-AI?", a:`<p>Starting a session is straightforward. On the SL-AI interface — which looks and feels like ChatGPT — you simply type a message to begin. You can start with:</p><ul><li>"Start the AI in Hiring Decisions case"</li><li>"I want to begin a new learning session"</li><li>"Show me the case study"</li></ul><p>SL-AI will immediately introduce itself, present the business case, and guide you into Phase 1. You do not need to know the framework in advance — SL-AI explains each phase as you enter it. The sidebar shows all 6 phases, turning green as you complete them.</p>`, tags:["amber:Getting Started","teal:Interface"]},
+
+{cat:"student", q:"What if I get stuck and don't know how to answer a phase?", a:`<p>Getting stuck is part of the process — it means the phase is doing its job. SL-AI has several mechanisms to help:</p><ul><li><strong>Quick reply chips:</strong> After each AI message, the interface shows 2–3 suggested responses you can use as starting points</li><li><strong>Ask for a hint:</strong> Type "I'm not sure how to approach this" and SL-AI will ask a more specific guiding question</li><li><strong>Try and be challenged:</strong> Even an imperfect answer is better than no answer — SL-AI's challenge will help you understand what was missing</li></ul><div class="warn">The one thing to avoid: typing "just tell me the answer." SL-AI will always decline and redirect — because giving you the answer would defeat the purpose of the session.</div>`, tags:["amber:Tips","teal:Support"]},
+
+{cat:"student", q:"Will SL-AI judge my ideas harshly?", a:`<p>No. SL-AI is designed to be <strong>encouraging and intellectually rigorous at the same time</strong>. It will always acknowledge what you have done well before challenging what needs strengthening.</p><p>For example: "Strong and specific — 'reform not remove' is a clear, defensible stance. One structural note: opening with 'problem' may trigger defensiveness from HR. Consider starting with the competitive opportunity first." This is rigorous without being discouraging — it affirms the good, then precisely identifies the gap.</p><p>There is no wrong answer in SL-AI — there are only answers that are more or less developed. Every response leads to a productive challenge that moves your thinking forward.</p>`, tags:["amber:Mindset","teal:Encouragement"]},
+
+{cat:"student", q:"Can I use SL-AI for assignments other than business presentations?", a:`<p>The core framework — Audience, Purpose, Message, Evidence — is applicable to a wide range of strategic communication tasks:</p><ul><li><strong>Research proposals:</strong> Who is the research committee? What decision do they need to make? What is the key contribution claim?</li><li><strong>Job applications and interviews:</strong> Who is the hiring panel? What is your unique value message?</li><li><strong>Policy recommendations:</strong> Who are the decision-makers? What regulatory action is being proposed?</li><li><strong>Academic essays with argumentative structure</strong></li></ul><p>The framework works best when there is a specific audience, a specific decision to be made, and a structured argument to be built.</p>`, tags:["amber:Applications","teal:Flexibility"]},
+
+{cat:"student", q:"What should I do after completing all 6 phases?", a:`<p>After Phase 6, you have a complete strategic foundation for your presentation. Recommended next steps:</p><ul><li><strong>Review the coherence map:</strong> Note every gap the AI flagged and decide whether you agree</li><li><strong>Respond to the reflective prompts:</strong> Think through your answers — these will come up in real Q&A sessions</li><li><strong>Revise your Purpose and Message:</strong> These typically need tightening after the coherence evaluation</li><li><strong>Build your slides or document:</strong> Now that your strategic architecture is solid, content creation becomes much easier</li><li><strong>Run a second session:</strong> Optionally, return with your revised thinking and re-run Phases 3–6 to confirm gaps are closed</li></ul>`, tags:["amber:After Session","teal:Next Steps"]},
+
+{cat:"student", q:"Is SL-AI available in languages other than English?", a:`<p>SL-AI is currently designed primarily for English-language sessions. However, the underlying AI engine can understand and respond in multiple languages if the student writes in their native language.</p><p>The interface includes a language switcher for English, Thai, and Bengali — reflecting the primary deployment contexts of the research. Full localisation of the framework, case materials, and phase prompts in each language is planned for future development iterations.</p>`, tags:["amber:Language","teal:Multilingual"]},
+
+{cat:"student", q:"Can I save my session and return to it later?", a:`<p>Yes. The SL-AI interface includes a session history panel in the sidebar, where previous sessions are saved with the case name and date. You can return to any previous session and continue from where you left off, or start a new session with the same or a different case study.</p><p>The phase progress is saved — if you completed Phases 1–4 in a previous session, returning to that session will show those phases as complete and allow you to continue from Phase 5.</p>`, tags:["amber:Sessions","teal:Interface"]},
+
+{cat:"student", q:"What if I disagree with SL-AI's feedback?", a:`<p>Disagreement is healthy — and SL-AI is designed to handle it. If you think the AI's challenge is wrong or misses something important, say so. Type your counter-argument and explain why your original choice is justified.</p><p>SL-AI will evaluate your counter-argument and either acknowledge that you have made a valid point — and update its assessment — or maintain its challenge with more specific reasoning. This back-and-forth is genuinely valuable: it forces you to articulate and defend your strategic choices, which is exactly what will happen in a real presentation when a board member pushes back.</p><div class="highlight">The ability to defend your reasoning under challenge is more valuable than any particular answer. SL-AI's challenges are opportunities to strengthen your argument, not verdicts to be accepted uncritically.</div>`, tags:["amber:Disagreement","navy:Critical Engagement"]},
+
+// ── FOR EDUCATORS ──────────────────────────────────────────
+{cat:"educator", q:"How should I integrate SL-AI into my course design?", a:`<p>The most effective integration follows a three-stage model:</p><ul><li><strong>Stage 1 — Structured introduction:</strong> Assign SL-AI as part of a low-stakes preparatory task before a major presentation assignment. Require students to submit their Phase 6 coherence map alongside the final presentation as evidence of their thinking process.</li><li><strong>Stage 2 — Class discussion:</strong> Bring anonymised coherence maps into class discussion. Compare different students' Audience Lens outputs — the variation reveals how differently students understand the same audience, which is a powerful teaching moment.</li><li><strong>Stage 3 — Independent adoption:</strong> By the second or third assignment, many students will use SL-AI voluntarily.</li></ul>`, tags:["teal:Integration","navy:Course Design"]},
+
+{cat:"educator", q:"How does SL-AI align with Bloom's Taxonomy?", a:`<p>SL-AI operates primarily at the <strong>upper three levels</strong> of Bloom's Taxonomy — the levels most difficult to develop through traditional instruction:</p><ul><li><strong>Analysis (Level 4):</strong> Phases 1 and 2 — breaking down a complex case and identifying audience components</li><li><strong>Evaluation (Level 5):</strong> Phases 3, 4, and 5 — judging the quality of a purpose statement, message, and evidence set</li><li><strong>Synthesis/Creation (Level 6):</strong> Building a coherent argument across all four lenses and revising it based on the coherence map</li></ul><p>Most AI tools operate at Levels 1–3 by doing the higher-order work for the student. SL-AI deliberately forces students up to Levels 4–6 by refusing to perform that work for them.</p>`, tags:["teal:Bloom's","navy:Pedagogy"]},
+
+{cat:"educator", q:"Can I customise the case study for my course?", a:`<p>Yes — the SL-AI framework is case-agnostic. An educator can deploy SL-AI with any business case study by providing the case text at the start of a session. The AI will apply the full 6-phase Strategic Lens to whatever case is introduced in Phase 1.</p><p>Future development plans include an educator dashboard where instructors can upload case studies, set course-specific evaluation criteria, and customise the rubric descriptors to match their module's learning outcomes.</p>`, tags:["teal:Customisation","amber:Educator Tools"]},
+
+{cat:"educator", q:"How can I use SL-AI outputs for formative assessment?", a:`<p>The Phase 6 output is specifically designed to be usable as formative assessment evidence. It provides:</p><ul><li><strong>The coherence map:</strong> A structured record of the student's four-lens thinking at a specific point in time</li><li><strong>The rubric evaluation:</strong> A 4-lens, 3-level assessment with specific AI feedback for each lens</li><li><strong>The student's actual responses:</strong> The full phase-by-phase conversation shows how the student's thinking evolved under challenge</li></ul><p>Educators can use these to identify common class-wide gaps, give targeted feedback on the reasoning process rather than just the final product, and track individual growth across multiple SL-AI sessions.</p>`, tags:["teal:Assessment","navy:Formative"]},
+
+{cat:"educator", q:"Will students game the system by giving minimal answers to rush through phases?", a:`<p>Some will try — and this is a legitimate concern. SL-AI's defence is that <strong>minimal answers produce minimal progress</strong>. A student who types "my audience is the board" will receive an extensive challenge that cannot be resolved without actually engaging.</p><p>More practically: if the Phase 6 coherence map is part of the assessment, students who gamed their way through will have a coherence map full of flagged gaps and "Needs Work" rubric scores — which reflects directly on their grade. Strategic engagement is also the most efficient path to a good outcome.</p>`, tags:["amber:Gaming","teal:Design"]},
+
+{cat:"educator", q:"How do I explain SL-AI to students who are sceptical?", a:`<p>The most effective framing is not about the tool itself — it is about the outcome it produces:</p><div class="highlight">"You are about to present a strategic recommendation to a board of directors. The board will ask you hard questions. SL-AI is the preparation for that conversation. It will challenge you the way a critical board member will. Your presentation will be stronger for it."</div><p>Students who are sceptical about AI in education are often persuaded when they understand that SL-AI does not do the work for them — it makes them do the work better. That reframes it from a shortcut to a rigour tool.</p>`, tags:["amber:Scepticism","teal:Framing"]},
+
+// ── TECHNICAL & INTERFACE ──────────────────────────────────
+{cat:"technical", q:"What does the SL-AI interface look like?", a:`<p>The SL-AI interface is designed to replicate the familiar ChatGPT experience — a dark-theme, minimal design. Key elements include:</p><ul><li><strong>Left sidebar:</strong> Lists all 6 phases with dot indicators that turn green as phases are completed, plus session history</li><li><strong>Top bar:</strong> Shows the current phase, phase name, and a mini progress bar</li><li><strong>Chat area:</strong> Clean, wide conversation area with SL-AI and Student avatar bubbles</li><li><strong>Phase tags:</strong> Each AI response is labelled with the current phase (e.g., "PHASE 4 · MESSAGE LENS")</li><li><strong>Quick reply chips:</strong> 2–3 suggested responses appear after each AI message</li><li><strong>Input bar:</strong> Floating at the bottom with a green send button</li></ul>`, tags:["teal:Interface","navy:Design"]},
+
+{cat:"technical", q:"What AI model powers SL-AI?", a:`<p>SL-AI is built on <strong>Claude Sonnet</strong> by Anthropic — selected for its strong performance in nuanced, multi-turn reasoning conversations and its ability to maintain pedagogical constraints consistently across long sessions. The model operates within a carefully designed system prompt that encodes the entire 6-phase framework and the Human-First pedagogical constraints.</p><p>The choice of underlying model may evolve as AI capabilities advance, but the pedagogical framework is model-agnostic and can be implemented on any sufficiently capable large language model.</p>`, tags:["teal:Technical","navy:AI Model"]},
+
+{cat:"technical", q:"Can SL-AI be accessed on mobile devices?", a:`<p>Yes. The SL-AI interface is fully responsive — it adapts to both desktop and mobile screen sizes. The sidebar collapses on smaller screens, and the chat interface adjusts to fill the available width. All core functionality remains accessible on mobile.</p><p>For extended Phase 6 sessions involving the rubric table, a tablet or desktop experience is recommended for comfort. But all phases are fully functional on a smartphone.</p>`, tags:["teal:Mobile","amber:Accessibility"]},
+
+{cat:"technical", q:"Is there a word or character limit on student responses?", a:`<p>There is no enforced word limit on student responses. However, SL-AI is calibrated to provide richer, more specific challenges to more detailed responses. A one-sentence answer will receive a broader challenge; a paragraph-length answer that engages with specifics will receive a more targeted, precise critique.</p><p>Students who write more at each phase — who explain their reasoning, not just state their conclusion — get significantly more value from the session. The quality of SL-AI's feedback is directly proportional to the quality of the student's input.</p>`, tags:["amber:Input","teal:Quality"]},
+
+{cat:"technical", q:"What happens if the internet connection drops during a session?", a:`<p>If the connection drops during a session, any conversation that has already occurred is saved to the session history. When the connection is restored, the student can continue from where they left off.</p><p>Each message is a discrete API call, so a dropped connection mid-response will result in an incomplete AI reply. In this case, the student can simply re-send their last message to receive a new complete response.</p>`, tags:["amber:Technical","teal:Reliability"]},
+
+{cat:"technical", q:"Can multiple students work through SL-AI together as a group?", a:`<p>Yes — and group use is actually a highly effective application. A group of 3–4 students can work through the six phases together, with one student typing the group's collective response after brief discussion. This creates a rich collaborative dynamic where students debate and negotiate each lens before committing.</p><p>In a classroom setting, SL-AI can also be used as a whole-class activity with the instructor facilitating — projecting the interface and having the class collectively develop and debate each phase response, with SL-AI's challenges driving the discussion.</p>`, tags:["teal:Group Work","amber:Classroom"]},
+
+// ── ACADEMIC INTEGRITY ─────────────────────────────────────
+{cat:"integrity", q:"How does SL-AI address the academic integrity problem with AI?", a:`<p>SL-AI takes an approach to academic integrity that is fundamentally different from detection or prohibition. Rather than trying to catch AI use after the fact, it makes AI use-for-cheating <strong>structurally impossible</strong>.</p><p>There is no content in SL-AI that can be copied and submitted. The tool produces only questions, a coherence map, and a rubric — none of which constitute presentable academic work. The student must generate every idea, every argument, and every evidence linkage themselves.</p><div class="highlight">This is integrity-by-design, not integrity-by-policy. It does not rely on students choosing to be honest — it creates a tool where there is nothing to be dishonest with.</div>`, tags:["teal:Integrity","navy:Design"]},
+
+{cat:"integrity", q:"Can students use SL-AI alongside ChatGPT?", a:`<p>Yes — and this combination is legitimate and productive when done correctly. A student might use ChatGPT to research background information (a fact-finding use) and then bring that knowledge into an SL-AI session to develop the strategic argument around it.</p><p>The integrity concern arises when ChatGPT is used to generate the argument itself. Using ChatGPT for research and SL-AI for strategic reasoning is a healthy division of tools. Using ChatGPT to bypass the reasoning and SL-AI to rubber-stamp it is not — and SL-AI's challenge mechanism would expose the weakness of a ChatGPT-generated argument very quickly.</p>`, tags:["navy:Integrity","amber:ChatGPT"]},
+
+{cat:"integrity", q:"How do educators verify that students actually engaged with SL-AI?", a:`<p>Several mechanisms support verification:</p><ul><li><strong>Phase 6 coherence map submission:</strong> Requiring students to include their coherence map as an appendix creates a verifiable record of engagement — a genuine map shows the student's actual reasoning including weaknesses SL-AI flagged.</li><li><strong>Conversation log review:</strong> Instructors can ask students to share their full SL-AI conversation log, which shows the iterative challenge-and-refinement process.</li><li><strong>Presentation alignment check:</strong> A student who genuinely used SL-AI will have a presentation tightly aligned with their Phase 6 coherence map.</li></ul>`, tags:["teal:Verification","navy:Educators"]},
+
+{cat:"integrity", q:"Is using SL-AI considered 'using AI' in contexts where AI is prohibited?", a:`<p>This depends entirely on the institutional policy and how AI use is defined. SL-AI occupies a genuinely different category from AI tools that generate academic content — it is more analogous to a writing coach (which asks questions) than to ChatGPT (which produces content).</p><p>We recommend educators who deploy SL-AI explicitly address this in their course policies. A suggested framing: <em>"SL-AI is an approved pedagogical coaching tool. Using SL-AI to develop your strategic thinking is encouraged. Using ChatGPT or any other AI tool to generate your presentation content is not permitted."</em></p>`, tags:["amber:Policy","teal:Definition"]},
+
+// ── RESEARCH & THEORY ──────────────────────────────────────
+{cat:"research", q:"What learning theories underpin SL-AI?", a:`<p>SL-AI draws on several established learning theories:</p><ul><li><strong>Constructivism (Piaget, Vygotsky):</strong> Learning is active construction, not passive reception.</li><li><strong>Zone of Proximal Development (Vygotsky):</strong> SL-AI operates in the space between what a student can do alone and what they can do with support.</li><li><strong>Socratic Method:</strong> The AI's core interaction pattern — asking questions that expose contradictions or gaps rather than delivering answers.</li><li><strong>Formative Assessment Theory (Black & Wiliam):</strong> Phase 6's rubric and reflective prompts are designed to guide improvement, not judge performance.</li><li><strong>Cognitive Load Theory (Sweller):</strong> Six sequential phases manage cognitive load — preventing the overwhelm of developing all four lenses simultaneously.</li></ul>`, tags:["amber:Theory","navy:Research"]},
+
+{cat:"research", q:"What is the Human-First Principle and where does it come from?", a:`<p>The <strong>Human-First Principle</strong> is the foundational design philosophy of SL-AI: <em>AI guides the process but never replaces the student's own strategic decision-making.</em> Every recommendation, argument, message, and evidence choice must be generated by the student — the AI only challenges, questions, and evaluates.</p><p>This principle is grounded in concerns about <strong>cognitive offloading</strong> — the well-documented tendency for people to reduce their own cognitive effort when an external tool offers to do the thinking for them. SL-AI avoids this by never offering output that could be anchored to.</p>`, tags:["teal:Human-First","navy:Theory"]},
+
+{cat:"research", q:"What is cognitive offloading and why does SL-AI design against it?", a:`<p><strong>Cognitive offloading</strong> refers to the use of external resources to reduce the amount of cognitive work the brain must perform. In educational contexts, it becomes problematic when it bypasses the very cognitive processes that learning depends on.</p><p>When a student uses ChatGPT to generate a presentation outline, they are offloading strategic thinking to the machine. SL-AI is designed against this by being <strong>cognitively non-offloadable</strong>: it offers no output to offload to. The student must perform the cognitive work themselves — but with structured support that makes the task achievable.</p>`, tags:["navy:Cognitive Offloading","amber:Research"]},
+
+{cat:"research", q:"How does SL-AI relate to the concept of 'productive failure'?", a:`<p><strong>Productive failure</strong> (Kapur, 2016) is an instructional approach where students attempt complex problems before receiving instruction — and their initial failures become the foundation for deeper learning. Research shows that students who struggle with a problem before being taught how to solve it develop richer understanding than students who receive instruction first.</p><p>SL-AI embodies this principle at the phase level. In each phase, the student attempts to articulate a lens — often imperfectly. SL-AI's challenge exposes the failure. The student's effort to improve their response is the productive struggle that builds durable strategic thinking.</p>`, tags:["navy:Productive Failure","amber:Kapur"]},
+
+{cat:"research", q:"What are the limitations of SL-AI as a research tool?", a:`<p>As a relatively new pedagogical intervention, SL-AI has several limitations important to acknowledge:</p><ul><li><strong>Empirical evidence:</strong> Formal research on SL-AI's impact on student learning outcomes is in early stages — the framework is theoretically grounded but not yet validated by large-scale comparative studies.</li><li><strong>Generalisability:</strong> The tool has been developed and tested primarily in business education contexts.</li><li><strong>AI consistency:</strong> AI language models can exhibit variability in responses across sessions.</li><li><strong>Student motivation:</strong> The tool requires active, engaged students to be effective.</li><li><strong>Cultural context:</strong> The Strategic Lens framework reflects Western business communication norms, requiring further investigation in other cultural contexts.</li></ul>`, tags:["amber:Limitations","navy:Research"]},
+
+{cat:"research", q:"What future research directions are planned for SL-AI?", a:`<p>Several research directions are currently being explored:</p><ul><li><strong>Longitudinal learning impact:</strong> Comparing strategic presentation quality of students who used SL-AI versus a control group using general AI tools</li><li><strong>Metacognitive development:</strong> Measuring whether students who complete multiple SL-AI sessions begin to apply the four-lens framework independently</li><li><strong>Cross-cultural validity:</strong> Testing the framework's effectiveness with student cohorts in different national and cultural contexts</li><li><strong>Instructor adoption patterns:</strong> Understanding what conditions lead educators to integrate SL-AI effectively</li><li><strong>Phase-level dropout analysis:</strong> Identifying which phases students disengage from and why</li></ul>`, tags:["amber:Future","navy:Research"]},
+
+{cat:"research", q:"Can SL-AI be cited as an educational technology in academic papers?", a:`<p>Yes. SL-AI is a documented pedagogical AI system developed within the context of business education research at Mahidol University's Institute for Innovative Learning, under the supervision of Dr. Namkang Sriwattanarothai.</p><p>When citing SL-AI in academic work, the recommended reference information includes: the tool name (SL-AI Learning Partner), the framework (Strategic Lens, 6-phase), the developer (H M Atif Wafik, PhD Candidate), the institutional context (Institute for Innovative Learning, Mahidol University), and the year of development (2025). Specific citation formats should follow the convention of the target journal or conference.</p>`, tags:["amber:Citation","teal:Academic"]},
+
+{cat:"research", q:"How does SL-AI contribute to the broader conversation about AI in education?", a:`<p>SL-AI sits at an important intersection in the current debate about AI in education, which tends to polarise between two positions: <em>ban AI to protect learning</em> versus <em>embrace AI as a learning tool</em>. SL-AI represents a third position:</p><div class="highlight"><strong>Design AI so that using it requires and develops the very skills that learning is meant to produce.</strong></div><p>This reframes the question from "should students use AI?" to "what should AI do in an educational context?" The answer SL-AI offers: AI should make thinking harder, not easier — by asking better questions, exposing hidden gaps, and refusing to produce what the student should produce themselves.</p>`, tags:["amber:Contribution","navy:Broader Context"]},
+
+];
+
+const listEl = document.getElementById('faq-list');
+const noResults = document.getElementById('no-results');
+const searchEl = document.getElementById('search');
+const countEl = document.getElementById('search-count');
+document.getElementById('total-count').textContent = FAQ.length;
+
+let activeCat = 'all';
+
+const filterEl = document.getElementById('cat-filter');
+const allBtn = document.createElement('button');
+allBtn.className = 'cat-btn active';
+allBtn.textContent = `All (${FAQ.length})`;
+allBtn.onclick = () => setCat('all');
+filterEl.appendChild(allBtn);
+
+CATS.forEach(cat => {
+  const count = FAQ.filter(f => f.cat === cat.id).length;
+  const btn = document.createElement('button');
+  btn.className = 'cat-btn';
+  btn.textContent = `${cat.icon} ${cat.label} (${count})`;
+  btn.dataset.cat = cat.id;
+  btn.onclick = () => setCat(cat.id);
+  filterEl.appendChild(btn);
+});
+
+function setCat(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', (b.dataset.cat||'all') === cat));
+  filterFAQ();
+}
+
+function filterFAQ() {
+  const q = searchEl.value.toLowerCase().trim();
+  const catGroups = {};
+  let visible = 0;
+  FAQ.forEach((item) => {
+    const catMatch = activeCat === 'all' || item.cat === activeCat;
+    const searchMatch = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+    if (catMatch && searchMatch) {
+      if (!catGroups[item.cat]) catGroups[item.cat] = [];
+      catGroups[item.cat].push(item);
+      visible++;
+    }
+  });
+  countEl.textContent = q ? `${visible} result${visible !== 1 ? 's' : ''}` : '';
+  listEl.innerHTML = '';
+  noResults.style.display = visible === 0 ? 'block' : 'none';
+  CATS.filter(c => catGroups[c.id]).forEach(cat => {
+    const sec = document.createElement('div');
+    sec.className = 'cat-section';
+    const head = document.createElement('div');
+    head.className = 'cat-head';
+    const ci = document.createElement('div');
+    ci.className = 'cat-icon';
+    ci.style.background = 'var(--teal-lt)';
+    ci.textContent = cat.icon;
+    const ch = document.createElement('h2');
+    ch.textContent = cat.label;
+    const cc = document.createElement('span');
+    cc.className = 'cat-count';
+    cc.textContent = `${catGroups[cat.id].length} Q`;
+    head.appendChild(ci); head.appendChild(ch); head.appendChild(cc);
+    sec.appendChild(head);
+    catGroups[cat.id].forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'faq-item';
+      const newBadge = item.isNew ? '<span class="new-badge">NEW</span>' : '';
+      div.innerHTML = `
+        <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          <span class="q-num">Q${i+1}</span>
+          <span class="q-text">${hl(item.q, q)}${newBadge}</span>
+          <span class="q-arrow">▾</span>
+        </div>
+        <div class="faq-a">
+          ${item.a}
+          <div class="tag-row">${(item.tags||[]).map(t=>{const[c,l]=t.split(':');return`<span class="tag ${c}">${l}</span>`}).join('')}</div>
+        </div>`;
+      sec.appendChild(div);
+    });
+    listEl.appendChild(sec);
+  });
+}
+
+function hl(text, q) {
+  if (!q) return text;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
+  return text.replace(re, '<mark style="background:#fef08a;border-radius:2px">$1</mark>');
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 300);
+}, {passive:true});
+
+filterFAQ();
+</script>
